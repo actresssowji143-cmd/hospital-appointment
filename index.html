@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f7f3" />
+    <meta name="description" content="Find a doctor and request a hospital appointment." />
+    <title>Carewell | Book an appointment</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css?v=5" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="Carewell home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span></span>
+        <span>carewell<span class="brand-period">.</span></span>
+      </a>
+      <span class="brand-badge">DEMO</span>
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <a class="nav-active" href="#booking">Find a doctor</a>
+        <a href="#departments">Departments</a>
+        <a href="#help">Help</a>
+      </nav>
+      <a class="phone-link" href="tel:+18005550184"><span class="phone-icon" aria-hidden="true">↗</span><span>Call us <strong>(800) 555-0184</strong></span></a>
+    </header>
+
+    <main id="home">
+      <section class="intro" aria-labelledby="page-title">
+        <div class="intro-copy">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR HEALTH, IN GOOD HANDS</div>
+          <h1 id="page-title">Care that fits<br />your <em>life.</em></h1>
+          <p>Find the right specialist and book a visit in just a few simple steps.</p>
+          <div class="intro-meta"><span class="availability-dot"></span><span>21 specialist services</span><span class="meta-divider"></span><span class="rating">Book up to 7 days ahead</span></div>
+        </div>
+        <div class="intro-visual" role="img" aria-label="A doctor ready to help with your care">
+          <div class="visual-shape"></div>
+          <img class="doctor-photo" src="doctor-photo.jpeg" alt="Smiling doctor in a white coat" />
+          <div class="visual-note"><span class="note-check" aria-hidden="true">✓</span><span><strong>Here for you</strong><small>Care, made personal</small></span></div>
+        </div>
+      </section>
+
+      <section class="booking-section" id="booking" aria-labelledby="booking-title">
+        <div class="section-heading">
+          <div><span class="section-kicker">YOUR NEXT STEP TO BETTER HEALTH</span><h2 id="booking-title">Book your appointment</h2></div>
+          <div class="step-label"><span class="step-number">7</span><span>days available</span></div>
+        </div>
+
+        <form id="appointment-form" novalidate>
+          <div class="booking-layout">
+            <div class="form-column">
+              <div class="form-group specialty-group" id="departments">
+                <label class="group-label" for="specialty-select"><span class="field-number">01</span> Choose a specialist</label>
+                <div class="select-wrap"><select id="specialty-select" name="specialty" required></select><span class="select-chevron" aria-hidden="true">⌄</span></div>
+                <p class="specialty-description" id="specialty-description"></p>
+              </div>
+
+              <div class="form-group doctor-group">
+                <label class="group-label" for="doctor-select"><span class="field-number">02</span> Choose your doctor</label>
+                <div class="select-wrap"><select id="doctor-select" name="doctor" required><option value="">Select a doctor</option></select><span class="select-chevron" aria-hidden="true">⌄</span></div>
+              </div>
+
+              <fieldset class="form-group date-group">
+                <legend><span class="field-number">03</span> Pick a date <span class="legend-hint">Next 7 days</span></legend>
+                <div class="date-strip" id="date-options" role="group" aria-label="Available dates"></div>
+              </fieldset>
+
+              <fieldset class="form-group time-group">
+                <legend><span class="field-number">04</span> Choose a time</legend>
+                <div class="time-grid" id="time-options" role="group" aria-label="Available times"></div>
+              </fieldset>
+
+              <fieldset class="form-group patient-fields">
+                <legend><span class="field-number">05</span> Patient details</legend>
+                <div class="patient-input-grid">
+                  <label class="patient-field patient-name-field" for="patient-name">Patient name<input id="patient-name" name="name" autocomplete="name" placeholder="Full name" required /></label>
+                  <label class="patient-field" for="patient-age">Age<input id="patient-age" name="age" type="number" inputmode="numeric" min="0" max="120" placeholder="Age" required /></label>
+                  <label class="patient-field" for="patient-phone">Phone number<input id="patient-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" value="+91 " placeholder="+91 98765 43210" required /></label>
+                </div>
+                <p class="form-error" id="patient-error" role="alert"></p>
+              </fieldset>
+            </div>
+
+            <aside class="summary-panel" aria-labelledby="summary-title">
+              <div class="summary-top"><span class="summary-label">YOUR VISIT</span><span class="summary-status"><i></i> New appointment</span></div>
+              <h3 id="summary-title">A little planning.<br /><em>A lot of peace of mind.</em></h3>
+              <div class="summary-rule"></div>
+              <dl class="summary-details">
+                <div><dt>Specialist</dt><dd id="summary-department">Primary-care doctor</dd></div>
+                <div><dt>Doctor</dt><dd id="summary-doctor">Choose a doctor</dd></div>
+                <div><dt>Date &amp; time</dt><dd id="summary-datetime">Choose a date and time</dd></div>
+                <div><dt>Visit type</dt><dd>In person <span class="in-person-dot"></span></dd></div>
+              </dl>
+              <p class="privacy-note"><span aria-hidden="true">⌑</span> Your information stays private and secure.</p>
+              <p class="disclaimer">Demo only: this request is saved in this browser and does not reach a hospital.</p>
+            </aside>
+          </div>
+          <div class="booking-action">
+            <button class="continue-button" type="submit" id="book-now-button">Book now <span aria-hidden="true">→</span></button>
+            <p>Review your selections above before booking.</p>
+          </div>
+        </form>
+      </section>
+
+      <section class="booking-success" id="booking-success" aria-live="polite" hidden>
+        <div class="success-check" aria-hidden="true">✓</div>
+        <div class="success-copy"><span class="section-kicker">BOOKING COMPLETE</span><h2>Appointment booked successfully</h2><p id="success-details"></p></div>
+        <button class="success-close" id="book-another-button" type="button">Book another <span aria-hidden="true">↗</span></button>
+      </section>
+
+      <footer><span>© 2026 Carewell Hospital demo</span><span>For emergencies, call your local emergency number.</span></footer>
+    </main>
+
+  </body>
+</html>
